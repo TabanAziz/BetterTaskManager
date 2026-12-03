@@ -24,8 +24,9 @@ powershell -ExecutionPolicy Bypass -File tools\check.ps1
 | `src/admin.rs`, `src/helper.rs`, `src/protected.rs` | Everything elevated, see SECURITY.md |
 | `setup/` | Per-user installer |
 
-The Windows workflow also builds the setup and portable packages, verifies native
-caption hit-testing on the unpacked app and uploads the packages as a CI artifact.
+The Windows workflow also builds the setup and portable packages, verifies the
+native caption controls through redraws and window state changes on the unpacked
+app and uploads the packages as a CI artifact.
 On a clean Windows desktop, you can run the caption check locally after a release build:
 
 ```powershell

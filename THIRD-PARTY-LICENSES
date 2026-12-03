@@ -30,7 +30,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ===============================================================================
-windows-sys, windows-targets, windows_x86_64_msvc (Microsoft), MIT option
+windows-rs crates and Windows target libraries (Microsoft), MIT option
 ===============================================================================
 
     MIT License

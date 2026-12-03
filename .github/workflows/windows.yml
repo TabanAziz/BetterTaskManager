@@ -19,7 +19,7 @@ jobs:
       - name: Build and verify release packages
         shell: powershell
         run: ./tools/release.ps1
-      - name: Check native close button
+      - name: Check native title bar controls
         shell: powershell
         run: |
           $zip = Get-ChildItem dist/BTM-*-portable.zip

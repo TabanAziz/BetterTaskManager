@@ -7,12 +7,14 @@
 use std::{path::Path, process::Command, sync::OnceLock};
 
 use windows_sys::Win32::Foundation::HWND;
-use windows_sys::Win32::System::Registry::HKEY_CURRENT_USER;
+use windows_sys::Win32::System::Registry::{HKEY, HKEY_CURRENT_USER};
 use windows_sys::Win32::System::SystemInformation::{GetSystemDirectoryW, GetSystemWindowsDirectoryW};
 use windows_sys::Win32::UI::Shell::ShellExecuteW;
 use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
 
 use crate::util::{from_wide, wide};
+
+mod desktop;
 
 pub fn elevated() -> bool {
     static ELEVATED: OnceLock<bool> = OnceLock::new();
@@ -47,25 +49,45 @@ pub fn open(owner: HWND, target: &str) {
 }
 
 pub fn show_in_folder(owner: HWND, path: &str) {
-    if !elevated()
-        && Path::new(path).is_absolute()
-        && crate::sysinfo::reg_string(HKEY_CURRENT_USER, r"Software\Classes\Directory\shell", "").as_deref()
-            == Some("BetterExplorer.Open")
-    {
-        if let Some(exe) = crate::sysinfo::reg_string(
-            HKEY_CURRENT_USER,
-            r"Software\Classes\Directory\shell\BetterExplorer.Open",
-            "BetterExplorerExecutable",
-        ) {
-            let exe = Path::new(&exe);
-            if exe.is_absolute()
-                && exe.file_name().is_some_and(|name| name.eq_ignore_ascii_case("BetterExplorer.exe"))
-                && Command::new(exe).args(["--select", path]).spawn().is_ok()
+    if Path::new(path).is_absolute() && !path.contains(['"', '\0']) {
+        if elevated() {
+            let window = owner as isize;
+            let target = path.to_owned();
+            // Explorer may be busy, so the shell call cannot hold up BTM's window.
+            if std::thread::Builder::new()
+                .name("show-in-folder".into())
+                .spawn(move || {
+                    if desktop::show_in_better_explorer(&target).is_none() {
+                        show_in_windows_explorer(window as HWND, &target);
+                    }
+                })
+                .is_ok()
             {
+                return;
+            }
+        } else if let Some(exe) = registered_explorer(HKEY_CURRENT_USER, r"Software\Classes\Directory\shell") {
+            if Command::new(exe).args(["--select", path]).spawn().is_ok() {
                 return;
             }
         }
     }
+    show_in_windows_explorer(owner, path);
+}
+
+fn registered_explorer(hive: HKEY, key: &str) -> Option<String> {
+    let read = crate::sysinfo::reg_string;
+    if read(hive, key, "").as_deref() != Some("BetterExplorer.Open") {
+        return None;
+    }
+    let exe = read(hive, &format!(r"{key}\BetterExplorer.Open"), "BetterExplorerExecutable")?;
+    let path = Path::new(&exe);
+    (path.is_absolute()
+        && !exe.contains(['"', '\0'])
+        && path.file_name().is_some_and(|name| name.eq_ignore_ascii_case("BetterExplorer.exe")))
+    .then_some(exe)
+}
+
+fn show_in_windows_explorer(owner: HWND, path: &str) {
     execute(owner, &explorer(), &format!("/select,\"{path}\""));
 }
 

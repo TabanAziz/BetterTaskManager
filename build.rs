@@ -1,8 +1,10 @@
 //! Resources and linker settings.
 
 /// Rarely needed DLLs, loaded on first use to keep start-up short.
-const LAZY: &[&str] =
-    &["pdh", "wlanapi", "iphlpapi", "version", "ole32", "powrprof", "shell32", "wtsapi32", "netapi32", "combase"];
+const LAZY: &[&str] = &[
+    "pdh", "wlanapi", "iphlpapi", "version", "ole32", "oleaut32", "powrprof", "shell32", "wtsapi32", "netapi32",
+    "combase",
+];
 
 fn main() {
     for watched in ["build.rs", "resources", "assets/btm.ico", "src"] {

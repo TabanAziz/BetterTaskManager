@@ -5,8 +5,8 @@
 1 RT_MANIFEST "../resources/btm.manifest"
 
 1 VERSIONINFO
- PRODUCTVERSION 1,1,2,0
- FILEVERSION 1,1,2,0
+ PRODUCTVERSION 1,1,3,0
+ FILEVERSION 1,1,3,0
  FILEOS 0x40004L
  FILETYPE 0x1L
 BEGIN
@@ -22,8 +22,8 @@ BEGIN
       VALUE "FileDescription", "Better Task Manager Setup"
       VALUE "InternalName", "BTM-Setup"
       VALUE "OriginalFilename", "BTM-Setup.exe"
-      VALUE "ProductVersion", "1.1.2"
-      VALUE "FileVersion", "1.1.2"
+      VALUE "ProductVersion", "1.1.3"
+      VALUE "FileVersion", "1.1.3"
       VALUE "CompanyName", "TabanAziz"
       VALUE "LegalCopyright", "MIT License"
     END

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3
+
+- Open file location follows BetterExplorer when it is the default folder manager, including when BTM is started with administrator rights. BetterExplorer opens with the desktop user's permissions.
+- Check all three native caption controls during repeated redraws and after minimizing and restoring the window.
+
 ## 1.1.2
 
 - Use the standard Windows title bar so its Close, Minimize and Maximize buttons are independent of the app’s custom backdrop. The search field stays at the top of the app.

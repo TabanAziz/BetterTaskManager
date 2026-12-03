@@ -1,7 +1,7 @@
 [package]
 name = "better-task-manager"
 description = "A fast, native Task Manager replacement for Windows 11"
-version = "1.1.2"
+version = "1.1.3"
 authors = ["TabanAziz"]
 license = "MIT"
 repository = "https://github.com/TabanAziz/BetterTaskManager"
@@ -60,6 +60,11 @@ features = [
   "Win32_UI_Shell_Common",
   "Win32_UI_WindowsAndMessaging",
 ]
+
+[dependencies.windows]
+version = "0.62"
+default-features = false
+features = ["Win32_System_Com", "Win32_System_Ole", "Win32_System_Variant", "Win32_UI_Shell"]
 
 [build-dependencies]
 embed-resource = "2.5"
